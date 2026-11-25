@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">seminar9</string>
+    <string name="vreme">Vreme</string>
+    <string name="oras">Oras</string>
+    <string name="ex_baia_mare">Ex: Baia Mare</string>
+    <string name="continua">Continua</string>
+    <string-array name="zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+</resources>

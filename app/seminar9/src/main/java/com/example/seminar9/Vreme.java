@@ -41,7 +41,7 @@ public class Vreme extends AppCompatActivity {
         });
     }
 
-    private static final String API_KEY = "PUNE_AICI_API_KEY";
+    private static final String API_KEY = "APIKEY";
 
     public void verificaVreme(View view) {
         EditText etOras = findViewById(R.id.etOras);

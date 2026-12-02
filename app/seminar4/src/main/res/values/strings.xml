@@ -21,6 +21,7 @@
     <string name="niciun_sandwich_adaugat">Niciun sandwich adaugat</string>
     <string name="lista_sandwichuri">Lista sandwichuri</string>
     <string name="vezi_lista">Vezi lista</string>
+    <string name="inapoi">Inapoi</string>
     <string-array name="tipuri_paine">
         <item>Alba</item>
         <item>Integrala</item>

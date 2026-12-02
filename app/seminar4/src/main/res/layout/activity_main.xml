@@ -25,6 +25,12 @@
         android:onClick="deschideLista"
         android:text="@string/vezi_lista" />
 
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="selectMethod"
+        android:text="Afiseaza din baza de date" />
+
     <TextView
         android:id="@+id/tvRezultat"
         android:layout_width="match_parent"

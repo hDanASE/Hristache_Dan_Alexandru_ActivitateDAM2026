@@ -3,8 +3,15 @@ package com.example.seminar4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "Sandwich")
 public class Sandwich implements Parcelable {
 
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String nume;
     private double pret;
     private boolean vegetarian;
@@ -22,6 +29,14 @@ public class Sandwich implements Parcelable {
         this.tipPaine = tipPaine;
         this.rating = rating;
         this.cuSos = cuSos;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNume() {
@@ -95,6 +110,7 @@ public class Sandwich implements Parcelable {
 
     // Parcelable
 
+    @Ignore
     protected Sandwich(Parcel in) {
         nume = in.readString();
         pret = in.readDouble();

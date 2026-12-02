@@ -11,14 +11,18 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+    private static SandwichDatabase database;
 
     private TextView tvRezultat;
     private ArrayList<Sandwich> listaSandwichuri = new ArrayList<>();
@@ -55,6 +59,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        database = SandwichDatabase.getInstance(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -80,6 +85,26 @@ public class MainActivity extends AppCompatActivity {
 
     public void deschideAdaugare(View view) {
         Intent it = new Intent(this, AdaugaSandwichActivity.class);
-        launcherAdauga.launch(it);
+//        launcherAdauga.launch(it);
+        startActivityForResult(it,70);
     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if(requestCode==70 && resultCode==RESULT_OK){
+            Sandwich sandwich= (Sandwich)data.getExtras().getParcelable("sandwich");
+            database.sandwichDAO().insertSandwich(sandwich);
+        }
+    }
+
+    public void selectMethod(View view) {
+        List<Sandwich> sandwichuri=database.sandwichDAO().getAllSandwich();
+        Toast.makeText(this, sandwichuri.toString(), Toast.LENGTH_SHORT).show();
+    }
+
+//    public void insertMethod(View view) {
+//        Sandwich sandwich=new Sandwich("Sandwich 1",25.6,false,"mare","alba", 4.5F,false);
+//        database.sandwichDAO().insertSandwich(sandwich);
+//    }
 }

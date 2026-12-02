@@ -2,6 +2,7 @@ package com.example.seminar4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -30,12 +31,9 @@ public class ListaSandwichuriActivity extends AppCompatActivity {
             return insets;
         });
 
-        lista = getIntent().getParcelableArrayListExtra("lista");
-        if (lista == null) {
-            lista = new ArrayList<>();
-        }
+        lista = new ArrayList<>(SandwichDatabase.getInstance(this).sandwichDAO().getAllSandwich());
 
-//        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lista);
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lista);
         ListView listView = findViewById(R.id.lvSandwichuri);
         listView.setAdapter(adapter);
 
@@ -45,6 +43,7 @@ public class ListaSandwichuriActivity extends AppCompatActivity {
                 Toast.makeText(this, lista.get(position).toString(), Toast.LENGTH_LONG).show());
 
         listView.setOnItemLongClickListener((parent, view, position, id) -> {
+            SandwichDatabase.getInstance(this).sandwichDAO().delete(lista.get(position));
             lista.remove(position);
             adapter.notifyDataSetChanged();
             trimiteRezultat();
@@ -56,5 +55,9 @@ public class ListaSandwichuriActivity extends AppCompatActivity {
         Intent rezultat = new Intent();
         rezultat.putParcelableArrayListExtra("lista", lista);
         setResult(RESULT_OK, rezultat);
+    }
+
+    public void inapoi(View view) {
+        finish();
     }
 }
